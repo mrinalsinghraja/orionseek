@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrionSeek — Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #00e5ff; --purple: #b47aff; --green: #00ffaa; --orange: #ff8c42;
+    --bg: #080c14; --bg2: #0d1320; --bg3: #111827; --card: #131c2e;
+    --border: rgba(0,229,255,0.12); --text: #e2e8f0; --muted: #64748b;
+    --font-head: 'Syne', sans-serif; --font-body: 'DM Sans', sans-serif; --font-mono: 'JetBrains Mono', monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.6; }
+
+  nav {
+    display:flex; align-items:center; justify-content:space-between; padding:18px 48px;
+    background:rgba(8,12,20,0.9); backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-brand { display:flex; align-items:center; gap:10px; font-family:var(--font-head); font-size:1.1rem; color:var(--cyan); text-decoration:none; }
+  .nav-brand .dot { width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+  .nav-links { display:flex; gap:28px; list-style:none; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; transition:color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color:var(--cyan); }
+
+  .page-hero {
+    background:var(--bg2); border-bottom:1px solid var(--border);
+    padding:64px 24px 48px; text-align:center;
+    background-image:radial-gradient(ellipse 50% 60% at 50% 0%, rgba(0,229,255,0.06) 0%, transparent 70%);
+  }
+  .page-hero .label { font-family:var(--font-mono); font-size:0.75rem; color:var(--cyan); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:12px; }
+  .page-hero h1 { font-family:var(--font-head); font-size:2.8rem; font-weight:800; margin-bottom:12px; }
+  .page-hero p { color:var(--muted); font-size:1rem; }
+
+  .nav-tabs {
+    display:flex; justify-content:center; gap:0; padding:0 24px;
+    border-bottom:1px solid var(--border); background:var(--bg2);
+    overflow-x:auto;
+  }
+  .nav-tab {
+    padding:14px 24px; font-size:0.88rem; font-weight:500; color:var(--muted);
+    border-bottom:2px solid transparent; cursor:pointer; white-space:nowrap;
+    transition:all 0.2s; background:none; border-top:none; border-left:none; border-right:none;
+    text-decoration:none; display:inline-block;
+  }
+  .nav-tab:hover { color:var(--text); }
+  .nav-tab.active { color:var(--cyan); border-bottom-color:var(--cyan); }
+
+  .container { max-width:800px; margin:0 auto; padding:60px 24px; }
+
+  .faq-section { margin-bottom:56px; }
+  .faq-section-title {
+    font-family:var(--font-head); font-size:1.3rem; font-weight:700;
+    color:var(--cyan); margin-bottom:20px; padding-bottom:12px;
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; gap:10px;
+  }
+
+  .faq-item {
+    border:1px solid var(--border); border-radius:10px; margin-bottom:10px;
+    background:var(--card); overflow:hidden; transition:border-color 0.2s;
+  }
+  .faq-item:hover { border-color:rgba(0,229,255,0.25); }
+  .faq-q {
+    padding:18px 20px; font-weight:500; font-size:0.95rem; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    user-select:none;
+  }
+  .faq-q .arrow { color:var(--muted); font-size:0.75rem; transition:transform 0.2s; flex-shrink:0; }
+  .faq-item.open .faq-q .arrow { transform:rotate(180deg); color:var(--cyan); }
+  .faq-item.open .faq-q { color:var(--cyan); }
+  .faq-a {
+    display:none; padding:0 20px 18px; color:var(--muted); font-size:0.9rem; line-height:1.7;
+    border-top:1px solid var(--border);
+  }
+  .faq-item.open .faq-a { display:block; }
+  .faq-a code { font-family:var(--font-mono); font-size:0.82rem; color:var(--cyan); background:rgba(0,229,255,0.08); padding:1px 6px; border-radius:4px; }
+  .faq-a ul { margin:10px 0 0 20px; }
+  .faq-a li { margin-bottom:6px; }
+
+  .contact-card {
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:40px; text-align:center;
+    background-image:radial-gradient(ellipse 60% 60% at 50% 0%, rgba(0,229,255,0.05) 0%, transparent 70%);
+  }
+  .contact-card h3 { font-family:var(--font-head); font-size:1.6rem; font-weight:800; margin-bottom:12px; }
+  .contact-card p { color:var(--muted); margin-bottom:28px; }
+  .contact-card a.email-btn {
+    display:inline-block; background:var(--cyan); color:var(--bg);
+    padding:12px 32px; border-radius:8px; text-decoration:none;
+    font-weight:700; font-size:0.95rem; transition:all 0.2s;
+  }
+  .contact-card a.email-btn:hover { background:#33eaff; box-shadow:0 0 32px rgba(0,229,255,0.3); }
+  .contact-note { margin-top:16px; font-size:0.82rem; color:var(--muted); }
+
+  footer {
+    border-top:1px solid var(--border); padding:28px 48px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  }
+  .footer-brand { font-family:var(--font-mono); font-size:0.78rem; color:var(--muted); }
+  .footer-links { display:flex; gap:20px; }
+  .footer-links a { color:var(--muted); text-decoration:none; font-size:0.82rem; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--cyan); }
+
+  @media(max-width:600px) {
+    nav { padding:14px 16px; } .nav-links { display:none; }
+    .page-hero h1 { font-size:2rem; }
+    footer { flex-direction:column; text-align:center; padding:20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand"><span class="dot"></span> OrionSeek</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="support.html" class="active">Support</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="mailto:mrinalsinghraja@gmail.com">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="label">Support Center</div>
+  <h1>How can we help?</h1>
+  <p>Answers to the most common questions about OrionSeek — setup, search, AI features, and privacy.</p>
+</div>
+
+<div class="nav-tabs">
+  <a href="#getting-started" class="nav-tab active">Getting Started</a>
+  <a href="#search" class="nav-tab">Search</a>
+  <a href="#ai" class="nav-tab">AI Features</a>
+  <a href="#privacy-faq" class="nav-tab">Privacy & Data</a>
+  <a href="#contact" class="nav-tab">Contact</a>
+</div>
+
+<div class="container">
+
+  <div class="faq-section" id="getting-started">
+    <div class="faq-section-title">📂 Getting Started</div>
+
+    <div class="faq-item open">
+      <div class="faq-q" onclick="toggle(this)">How do I add a folder to index? <span class="arrow">▼</span></div>
+      <div class="faq-a">Click <strong>Add Folder</strong> on the Dashboard or in the Instant Search tab. A system Open panel appears — choose the folder you want OrionSeek to watch. Indexing begins immediately. You can add multiple folders and OrionSeek will monitor all of them.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">Why is indexing slow on first run? <span class="arrow">▼</span></div>
+      <div class="faq-a">First-run indexing speed depends on the number of files in your folder. A folder with 50,000 files may take a few minutes — this includes reading file metadata, generating semantic embeddings, and running OCR on images. Progress is shown in the live indexing badge at the top. Subsequent runs are incremental and very fast.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">Can I remove a folder from the index? <span class="arrow">▼</span></div>
+      <div class="faq-a">Yes. Right-click the folder in the folder list and choose <strong>Remove</strong>. This removes it from OrionSeek's index but does not delete any files from your Mac.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">Does OrionSeek require an account or subscription? <span class="arrow">▼</span></div>
+      <div class="faq-a">No. OrionSeek is completely free with no account, login, or subscription of any kind. All features are available from the moment you open the app.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">What macOS version is required? <span class="arrow">▼</span></div>
+      <div class="faq-a">OrionSeek requires macOS 13 Ventura or later. On-device AI features (semantic search and OCR) work best on Apple Silicon Macs but are supported on Intel Macs too via Apple's NaturalLanguage and Vision frameworks.</div>
+    </div>
+  </div>
+
+  <div class="faq-section" id="search">
+    <div class="faq-section-title">🔍 Search</div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">How do wildcards work? <span class="arrow">▼</span></div>
+      <div class="faq-a">
+        Use <code>*</code> for any number of characters and <code>?</code> for exactly one character. Examples:
+        <ul>
+          <li><code>*.pdf</code> — all PDF files</li>
+          <li><code>report_????.xlsx</code> — report_2024.xlsx, report_2023.xlsx, etc.</li>
+          <li><code>M*.docx</code> — all Word documents starting with M</li>
+          <li><code>*_Off.pdf</code> — any PDF ending in _Off</li>
+        </ul>
+        Results appear in real time as you type.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">What is AI Semantic Search? <span class="arrow">▼</span></div>
+      <div class="faq-a">AI Search uses Apple's NLEmbedding framework to understand the <em>intent</em> of your query — not just exact words. Type <code>invoices from amazon</code> and it finds files semantically related to that concept, even if the word 'amazon' isn't in the filename. All processing runs entirely on your Mac. Nothing is sent to any server.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">Can I search inside PDFs and images? <span class="arrow">▼</span></div>
+      <div class="faq-a">Yes. OrionSeek uses Apple Vision to extract text from scanned PDFs and screenshots (OCR). In Advanced Search, enable <strong>Content search</strong> to search by the text found inside your files. This is also how Screenshot Intelligence works — it reads and classifies text inside every screenshot.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">How does Advanced Search work? <span class="arrow">▼</span></div>
+      <div class="faq-a">Advanced Search lets you combine multiple filters: filename wildcards, exact phrase, AND/NOT keywords, content-only (OCR), file type chips, date range, size range, and folder scoping. All filters work together and results update in real time.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">What are Smart Collections? <span class="arrow">▼</span></div>
+      <div class="faq-a">Smart Collections are automatically curated file groups that update in real time: Recent Documents, All Images, Large Files, Code Projects, PDFs, and more. You can pin your favourite collections for quick access from the sidebar.</div>
+    </div>
+  </div>
+
+  <div class="faq-section" id="ai">
+    <div class="faq-section-title">🧠 AI Features</div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">What does Screenshot Intelligence do? <span class="arrow">▼</span></div>
+      <div class="faq-a">Screenshot Intelligence identifies all screenshots in your indexed folders, runs on-device Vision OCR to read their text content, and automatically classifies them into categories: Receipts, Code, Documents, UI/Design, Memes, and QR Codes. You can then search inside screenshots by their text.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">What are AI Insights? <span class="arrow">▼</span></div>
+      <div class="faq-a">AI Insights are automatically generated observations about your file system — duplicate files, oversized downloads, unused files, workflow patterns. Each insight is severity-rated (Info / Suggestion / Warning / Critical) and tappable to see recommendations.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">What is Workspace Memory? <span class="arrow">▼</span></div>
+      <div class="faq-a">Workspace Memory automatically detects developer project folders — Xcode, VS Code, Node.js, Rust, Go, and more — based on their structure. Each detected project shows a 7-day activity sparkline and recently-touched files.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">Does AI data leave my device? <span class="arrow">▼</span></div>
+      <div class="faq-a">No. All AI processing uses Apple's on-device frameworks (NaturalLanguage for semantic embeddings, Vision for OCR). Your file data never leaves your Mac. OrionSeek contains no networking code whatsoever.</div>
+    </div>
+  </div>
+
+  <div class="faq-section" id="privacy-faq">
+    <div class="faq-section-title">🔒 Privacy & Data</div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">Does OrionSeek send any data to the cloud? <span class="arrow">▼</span></div>
+      <div class="faq-a">No. OrionSeek has zero network code — no URLSession, no WebKit, no Network framework. There are no servers, no analytics, and no telemetry. The app's entitlements contain no network permission whatsoever. You can disable Wi-Fi entirely and every feature works identically.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">Where is my file index stored? <span class="arrow">▼</span></div>
+      <div class="faq-a">In <code>~/Library/Application Support/OrionSeek/</code> — a SQLite database accessible only to the app, protected by macOS sandboxing. It never leaves your device.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">How do I delete my index and start fresh? <span class="arrow">▼</span></div>
+      <div class="faq-a">Quit OrionSeek, then delete the folder at <code>~/Library/Application Support/OrionSeek/</code>. The app will rebuild the index from scratch on next launch.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">How does OrionSeek access my files? <span class="arrow">▼</span></div>
+      <div class="faq-a">Only via folders you explicitly choose using the system Open dialog (NSOpenPanel). This is a standard macOS security-scoped bookmark flow. OrionSeek cannot access any folder you haven't chosen. The app's only file-related entitlements are: App Sandbox, User Selected File (Read/Write), and Bookmarks App-Scope.</div>
+    </div>
+  </div>
+
+  <div class="faq-section" id="contact">
+    <div class="contact-card">
+      <h3>Still need help?</h3>
+      <p>Send an email and we'll get back to you within 48 hours on business days.<br>Please include your macOS version and OrionSeek version (found in OrionSeek → About).</p>
+      <a href="mailto:mrinalsinghraja@gmail.com" class="email-btn">✉ Email Support</a>
+      <div class="contact-note">mrinalsinghraja@gmail.com</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">© 2025 Mrinal Singh Raja · OrionSeek · <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a></div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="mailto:mrinalsinghraja@gmail.com">Contact</a>
+  </div>
+</footer>
+
+<script>
+function toggle(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

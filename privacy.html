@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrionSeek — Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #00e5ff; --purple: #b47aff; --green: #00ffaa;
+    --bg: #080c14; --bg2: #0d1320; --bg3: #111827; --card: #131c2e;
+    --border: rgba(0,229,255,0.12); --text: #e2e8f0; --muted: #64748b;
+    --font-head: 'Syne', sans-serif; --font-body: 'DM Sans', sans-serif; --font-mono: 'JetBrains Mono', monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.7; }
+
+  nav {
+    display:flex; align-items:center; justify-content:space-between; padding:18px 48px;
+    background:rgba(8,12,20,0.9); backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-brand { display:flex; align-items:center; gap:10px; font-family:var(--font-head); font-size:1.1rem; color:var(--cyan); text-decoration:none; }
+  .nav-brand .dot { width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+  .nav-links { display:flex; gap:28px; list-style:none; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; transition:color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color:var(--cyan); }
+
+  .page-hero {
+    background:var(--bg2); border-bottom:1px solid var(--border);
+    padding:64px 24px 48px; text-align:center;
+    background-image:radial-gradient(ellipse 50% 60% at 50% 0%, rgba(0,229,255,0.05) 0%, transparent 70%);
+  }
+  .page-hero .label { font-family:var(--font-mono); font-size:0.75rem; color:var(--cyan); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:12px; }
+  .page-hero h1 { font-family:var(--font-head); font-size:2.8rem; font-weight:800; margin-bottom:16px; }
+  .page-hero .meta { display:flex; justify-content:center; gap:28px; flex-wrap:wrap; }
+  .page-hero .meta span { font-family:var(--font-mono); font-size:0.78rem; color:var(--muted); }
+  .page-hero .meta span strong { color:var(--cyan); }
+
+  .toc-bar {
+    background:var(--bg2); border-bottom:1px solid var(--border);
+    padding:0 24px; overflow-x:auto; white-space:nowrap;
+    display:flex; justify-content:center; gap:4px;
+  }
+  .toc-bar a {
+    display:inline-block; color:var(--muted); text-decoration:none;
+    font-family:var(--font-mono); font-size:0.72rem; padding:12px 14px;
+    border-bottom:2px solid transparent; transition:all 0.2s; white-space:nowrap;
+  }
+  .toc-bar a:hover { color:var(--cyan); border-bottom-color:var(--cyan); }
+
+  .layout { max-width:800px; margin:0 auto; padding:60px 24px; }
+  .toc { display:none; }
+
+  .policy-content { min-width:0; }
+
+  .summary-box {
+    background:var(--card); border:1px solid rgba(0,255,170,0.2); border-radius:12px;
+    padding:28px 32px; margin-bottom:48px;
+    background-image:radial-gradient(ellipse 60% 80% at 0% 50%, rgba(0,255,170,0.04) 0%, transparent 70%);
+  }
+  .summary-box .sum-title { font-family:var(--font-head); font-size:1.1rem; font-weight:700; color:var(--green); margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+  .summary-box p { font-size:0.92rem; color:var(--muted); }
+
+  .no-collect-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:20px; }
+  .no-item { display:flex; align-items:center; gap:10px; padding:10px 14px; background:rgba(255,78,78,0.06); border:1px solid rgba(255,78,78,0.12); border-radius:8px; font-size:0.85rem; color:var(--muted); }
+  .no-item .x { color:#ff4e4e; font-weight:700; font-size:0.9rem; flex-shrink:0; }
+
+  .policy-section { margin-bottom:48px; scroll-margin-top:80px; }
+  .policy-section h2 {
+    font-family:var(--font-head); font-size:1.3rem; font-weight:700;
+    color:var(--text); margin-bottom:20px; padding-bottom:12px;
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; gap:10px;
+  }
+  .policy-section h2 .num { font-family:var(--font-mono); font-size:0.78rem; color:var(--cyan); background:rgba(0,229,255,0.1); padding:3px 8px; border-radius:4px; }
+  .policy-section p { color:var(--muted); font-size:0.92rem; margin-bottom:14px; }
+  .policy-section ul { list-style:none; margin:12px 0 0 0; }
+  .policy-section ul li { display:flex; align-items:flex-start; gap:10px; color:var(--muted); font-size:0.9rem; padding:5px 0; }
+  .policy-section ul li::before { content:'·'; color:var(--cyan); font-weight:700; flex-shrink:0; margin-top:1px; }
+  .policy-section code { font-family:var(--font-mono); font-size:0.82rem; color:var(--cyan); background:rgba(0,229,255,0.08); padding:2px 6px; border-radius:4px; }
+
+  .callout {
+    background:var(--card); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0;
+    padding:16px 20px; margin:20px 0; font-size:0.88rem; color:var(--muted); font-style:italic;
+  }
+  .callout strong { color:var(--cyan); font-style:normal; }
+
+  .contact-section {
+    background:var(--card); border:1px solid var(--border); border-radius:12px; padding:32px;
+    margin-bottom:48px; scroll-margin-top:80px;
+  }
+  .contact-section h2 { font-family:var(--font-head); font-size:1.3rem; font-weight:700; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .contact-section h2 .num { font-family:var(--font-mono); font-size:0.78rem; color:var(--cyan); background:rgba(0,229,255,0.1); padding:3px 8px; border-radius:4px; }
+  .contact-row { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+  .contact-row .label { font-family:var(--font-mono); font-size:0.78rem; color:var(--muted); width:100px; flex-shrink:0; }
+  .contact-row a, .contact-row span { color:var(--cyan); font-size:0.9rem; text-decoration:none; }
+  .contact-row a:hover { text-decoration:underline; }
+
+  footer {
+    border-top:1px solid var(--border); padding:28px 48px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  }
+  .footer-brand { font-family:var(--font-mono); font-size:0.78rem; color:var(--muted); }
+  .footer-links { display:flex; gap:20px; }
+  .footer-links a { color:var(--muted); text-decoration:none; font-size:0.82rem; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--cyan); }
+
+  @media(max-width:768px) {
+    nav { padding:14px 16px; } .nav-links { display:none; }
+    .page-hero h1 { font-size:2rem; }
+    .no-collect-grid { grid-template-columns:1fr; }
+    .toc-bar { justify-content:flex-start; }
+    footer { flex-direction:column; text-align:center; padding:20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand"><span class="dot"></span> OrionSeek</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="privacy.html" class="active">Privacy</a></li>
+    <li><a href="mailto:mrinalsinghraja@gmail.com">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="label">🔒 Legal</div>
+  <h1>Privacy Policy</h1>
+  <div class="meta">
+    <span>📅 Effective: <strong>June 2025</strong></span>
+    <span>👤 Developer: <strong>Mrinal Singh Raja</strong></span>
+    <span>📧 <strong>mrinalsinghraja@gmail.com</strong></span>
+  </div>
+</div>
+
+<div class="toc-bar">
+  <a href="#summary">1. Summary</a>
+  <a href="#no-collect">2. No Collection</a>
+  <a href="#file-access">3. File Access</a>
+  <a href="#local-storage">4. Local Storage</a>
+  <a href="#ai">5. On-Device AI</a>
+  <a href="#third-party">6. Third Parties</a>
+  <a href="#sandbox">7. Sandboxing</a>
+  <a href="#children">8. Children</a>
+  <a href="#changes">9. Changes</a>
+  <a href="#contact-section">10. Contact</a>
+</div>
+
+<div class="layout">
+  <div class="policy-content">
+
+    <div class="summary-box" id="summary">
+      <div class="sum-title">✅ Summary</div>
+      <p>OrionSeek does not collect, transmit, or share any personal data. All file indexing, AI processing, OCR, and search runs entirely on your Mac. There are no servers. There is no cloud. This policy explains exactly what the app does — and does not — do with your information.</p>
+      <p style="margin-top:10px">We built OrionSeek on a simple principle: <strong style="color:var(--green)">your files belong to you.</strong></p>
+    </div>
+
+    <div class="policy-section" id="no-collect">
+      <h2><span class="num">2</span> Data We Do Not Collect</h2>
+      <p>OrionSeek does not collect any of the following:</p>
+      <div class="no-collect-grid">
+        <div class="no-item"><span class="x">✕</span> Personal information of any kind</div>
+        <div class="no-item"><span class="x">✕</span> File contents or payloads</div>
+        <div class="no-item"><span class="x">✕</span> Device identifiers or fingerprints</div>
+        <div class="no-item"><span class="x">✕</span> Usage analytics or crash reports</div>
+        <div class="no-item"><span class="x">✕</span> Filenames, paths, or metadata</div>
+        <div class="no-item"><span class="x">✕</span> Contacts, calendar, or other app data</div>
+        <div class="no-item"><span class="x">✕</span> IP addresses or network information</div>
+        <div class="no-item"><span class="x">✕</span> Search queries or user behaviour</div>
+      </div>
+    </div>
+
+    <div class="policy-section" id="file-access">
+      <h2><span class="num">3</span> File Access</h2>
+      <p>OrionSeek accesses files only in folders you explicitly select using the system Open dialog (NSOpenPanel). Access is governed by macOS security-scoped bookmarks — a standard sandboxed file access mechanism.</p>
+      <ul>
+        <li>The app cannot access any folder you have not chosen</li>
+        <li>File access is used solely to build a local search index</li>
+        <li>The app's only file-related entitlements are: App Sandbox, User Selected File (Read/Write), and Bookmarks App-Scope</li>
+        <li>No file content is transmitted anywhere</li>
+      </ul>
+      <div class="callout"><strong>File monitoring</strong> uses FSEventStream only on user-bookmarked folders to detect changes for incremental re-indexing. No monitoring occurs outside chosen folders.</div>
+    </div>
+
+    <div class="policy-section" id="local-storage">
+      <h2><span class="num">4</span> Local Storage</h2>
+      <p>OrionSeek stores the following data locally on your device only:</p>
+      <ul>
+        <li><strong style="color:var(--text)">SQLite index database</strong> — filenames, file metadata (size, dates, type), OCR-extracted text, and semantic embeddings. Stored at <code>~/Library/Application Support/OrionSeek/</code></li>
+        <li><strong style="color:var(--text)">Security-scoped bookmarks</strong> — references to your chosen folders, stored in the app container</li>
+        <li><strong style="color:var(--text)">App preferences</strong> — your UI settings, pinned collections, etc.</li>
+      </ul>
+      <p>None of this data is uploaded, backed up to iCloud by this app, or accessible to any other application. You can delete it at any time by removing the folder at <code>~/Library/Application Support/OrionSeek/</code>.</p>
+    </div>
+
+    <div class="policy-section" id="ai">
+      <h2><span class="num">5</span> On-Device AI</h2>
+      <p>OrionSeek uses Apple-provided on-device AI frameworks exclusively:</p>
+      <ul>
+        <li><strong style="color:var(--text)">Apple NaturalLanguage NLEmbedding</strong> — generates semantic embeddings for AI search. Runs entirely on your Mac.</li>
+        <li><strong style="color:var(--text)">Apple Vision framework</strong> — performs OCR on images and screenshots. Runs entirely on your Mac.</li>
+        <li><strong style="color:var(--text)">Apple PDFKit + QuickLookThumbnailing</strong> — generates file previews locally.</li>
+      </ul>
+      <div class="callout"><strong>No AI prompts, embeddings, or results are ever transmitted to any server.</strong> OrionSeek has no networking code. Disabling Wi-Fi has zero effect on any app feature.</div>
+    </div>
+
+    <div class="policy-section" id="third-party">
+      <h2><span class="num">6</span> Third-Party Services</h2>
+      <p>OrionSeek uses <strong style="color:var(--text)">no third-party services, SDKs, or APIs</strong> of any kind.</p>
+      <ul>
+        <li>No analytics SDKs (Firebase, Mixpanel, Amplitude, Crashlytics, etc.)</li>
+        <li>No advertising or attribution networks</li>
+        <li>No crash reporting services</li>
+        <li>No external AI or LLM APIs</li>
+        <li>Zero third-party dependencies in the codebase</li>
+      </ul>
+      <p>The Copilot Assistant inside OrionSeek is a fully rule-based, on-device feature. It does not use any external language model or API.</p>
+    </div>
+
+    <div class="policy-section" id="sandbox">
+      <h2><span class="num">7</span> Sandboxing & Security</h2>
+      <p>OrionSeek is a fully sandboxed macOS application distributed exclusively through the Mac App Store.</p>
+      <ul>
+        <li>App Sandbox is enabled — the app cannot access system resources beyond what is explicitly permitted</li>
+        <li>Hardened Runtime is enabled</li>
+        <li>The app has no network entitlement — it cannot make network connections even if it tried</li>
+        <li>All code is signed with an Apple Distribution certificate under Team ID 42U487S96X</li>
+      </ul>
+    </div>
+
+    <div class="policy-section" id="children">
+      <h2><span class="num">8</span> Children's Privacy</h2>
+      <p>OrionSeek is a productivity tool rated 4+ on the Mac App Store. It is not directed at children under 13. Because we collect no personal data from any user, there is no special handling required for minors. We do not knowingly collect any information from anyone.</p>
+    </div>
+
+    <div class="policy-section" id="changes">
+      <h2><span class="num">9</span> Policy Changes</h2>
+      <p>If this Privacy Policy changes materially — for example if a future version of the app adds any form of data collection — the updated policy will be published at this URL and the effective date above will be updated. App Store release notes will note the change.</p>
+      <p>We will not retroactively change how previously collected data is used, because we collect none.</p>
+    </div>
+
+    <div class="contact-section" id="contact-section">
+      <h2><span class="num">10</span> Contact</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:20px">For any questions about this Privacy Policy or OrionSeek's data practices, please contact:</p>
+      <div class="contact-row"><span class="label">Developer</span><span>Mrinal Singh Raja</span></div>
+      <div class="contact-row"><span class="label">Email</span><a href="mailto:mrinalsinghraja@gmail.com">mrinalsinghraja@gmail.com</a></div>
+      <div class="contact-row"><span class="label">App</span><span>OrionSeek — AI File Search & Intelligence</span></div>
+      <div class="contact-row"><span class="label">Platform</span><span>macOS (Mac App Store)</span></div>
+    </div>
+
+  </div>
+</div><!-- end policy-content + layout -->
+
+<footer>
+  <div class="footer-brand">© 2025 Mrinal Singh Raja · OrionSeek</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="support.html">Support</a>
+    <a href="mailto:mrinalsinghraja@gmail.com">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="OrionSeek — AI-powered local file search for Mac. Semantic search, OCR, duplicate detection, and storage analysis. 100% on-device. Zero cloud. Zero tracking.">
+<title>OrionSeek — AI File Search & Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #00e5ff;
+    --purple: #b47aff;
+    --magenta: #ff4ec7;
+    --green: #00ffaa;
+    --orange: #ff8c42;
+    --bg: #080c14;
+    --bg2: #0d1320;
+    --bg3: #111827;
+    --card: #131c2e;
+    --border: rgba(0,229,255,0.12);
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-size: 1.2rem; color: var(--cyan);
+    text-decoration: none;
+  }
+  .nav-brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    background: var(--cyan); color: var(--bg); padding: 10px 24px;
+    border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .nav-cta:hover { background: #33eaff; box-shadow: 0 0 24px rgba(0,229,255,0.4); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0,229,255,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 60%, rgba(180,122,255,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 20% at 20% 80%, rgba(255,78,199,0.05) 0%, transparent 60%);
+  }
+  .grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 100px; padding: 6px 16px; margin-bottom: 32px;
+    font-family: var(--font-mono); font-size: 0.78rem; color: var(--cyan);
+    position: relative; z-index: 1;
+    animation: fadeDown 0.6s ease both;
+  }
+  .hero-badge .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,255,170,0.4)} 50%{opacity:0.8;box-shadow:0 0 0 6px rgba(0,255,170,0)} }
+
+  h1 {
+    font-family: var(--font-head); font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  h1 em { font-style: normal; color: var(--cyan); }
+  h1 span { color: var(--purple); }
+
+  .hero-sub {
+    max-width: 600px; margin: 24px auto 0;
+    color: var(--muted); font-size: 1.1rem; line-height: 1.7;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; margin-top: 40px; flex-wrap: wrap; justify-content: center;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+  .btn-primary {
+    background: var(--cyan); color: var(--bg);
+    padding: 14px 32px; border-radius: 8px; text-decoration: none;
+    font-weight: 700; font-size: 0.95rem; transition: all 0.2s;
+    box-shadow: 0 0 32px rgba(0,229,255,0.25);
+  }
+  .btn-primary:hover { background: #33eaff; box-shadow: 0 0 48px rgba(0,229,255,0.4); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--text);
+    padding: 14px 32px; border-radius: 8px; text-decoration: none;
+    font-weight: 500; font-size: 0.95rem; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px; flex-wrap: wrap; justify-content: center;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: var(--font-mono); font-size: 2rem; font-weight: 500; color: var(--cyan); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── TERMINAL DEMO ── */
+  .terminal-section {
+    padding: 80px 24px;
+    display: flex; justify-content: center;
+  }
+  .terminal {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; width: 100%; max-width: 680px;
+    overflow: hidden; box-shadow: 0 0 80px rgba(0,229,255,0.06);
+  }
+  .terminal-bar {
+    background: var(--bg3); padding: 12px 16px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .t-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t-red { background: #ff5f57; } .t-yellow { background: #febc2e; } .t-green { background: #28c840; }
+  .terminal-title { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-left: auto; margin-right: auto; }
+  .terminal-body { padding: 20px 24px; font-family: var(--font-mono); font-size: 0.85rem; line-height: 2; }
+  .t-prompt { color: var(--cyan); }
+  .t-cmd { color: var(--text); }
+  .t-result { color: var(--green); }
+  .t-dim { color: var(--muted); }
+  .t-match { color: var(--purple); }
+  .t-highlight { color: var(--orange); }
+
+  /* ── FEATURES ── */
+  .features { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; line-height: 1.1; margin-bottom: 60px;
+  }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1px; background: var(--border); border-radius: 16px; overflow: hidden;
+  }
+  .feature-card {
+    background: var(--card); padding: 32px;
+    transition: background 0.3s;
+  }
+  .feature-card:hover { background: #162033; }
+  .feature-icon {
+    font-size: 1.8rem; margin-bottom: 16px; display: block;
+    filter: drop-shadow(0 0 8px rgba(0,229,255,0.3));
+  }
+  .feature-title { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+  .feature-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+  .feature-tag {
+    display: inline-block; margin-top: 14px;
+    font-family: var(--font-mono); font-size: 0.7rem;
+    background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.15);
+    color: var(--cyan); padding: 3px 10px; border-radius: 100px;
+  }
+
+  /* ── PRIVACY ── */
+  .privacy-section {
+    padding: 100px 24px; background: var(--bg2);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .privacy-inner { max-width: 1100px; margin: 0 auto; }
+  .privacy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .privacy-checks { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; }
+  .check-icon { color: var(--green); font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+  .check-text { font-size: 0.95rem; color: var(--text); }
+  .privacy-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .priv-badge {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px; text-align: center;
+    transition: border-color 0.2s;
+  }
+  .priv-badge:hover { border-color: rgba(0,229,255,0.3); }
+  .priv-badge .pb-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+  .priv-badge .pb-title { font-family: var(--font-head); font-size: 0.95rem; font-weight: 700; color: var(--text); }
+  .priv-badge .pb-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 120px 24px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,229,255,0.06) 0%, transparent 70%);
+  }
+  .cta-section h2 {
+    font-family: var(--font-head); font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800; position: relative; z-index: 1; margin-bottom: 16px;
+  }
+  .cta-section p { color: var(--muted); font-size: 1.05rem; position: relative; z-index: 1; margin-bottom: 40px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border); padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-brand { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cyan); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 28px; }
+    .privacy-grid { grid-template-columns: 1fr; }
+    .privacy-badges { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand"><span class="dot"></span> OrionSeek</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+    <li><a href="support.html">Support</a></li>
+  </ul>
+  <a href="https://apps.apple.com/app/orionseek/id6739645703" class="nav-cta">Download Free</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-bg"></div>
+
+  <div class="hero-badge"><span class="pulse"></span> Now available free on the Mac App Store</div>
+
+  <h1>Find any file.<br><em>Understand</em> every <span>folder.</span></h1>
+
+  <p class="hero-sub">
+    AI-powered file search, OCR, duplicate detection, and storage analysis — all running on your Mac. No cloud. No tracking. No subscription.
+  </p>
+
+  <div class="hero-actions">
+    <a href="https://apps.apple.com/app/orionseek/id6739645703" class="btn-primary">↓ Download Free</a>
+    <a href="#features" class="btn-ghost">See all features</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">bytes sent to cloud</div></div>
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">intelligence features</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">on-device AI</div></div>
+    <div class="stat"><div class="stat-num">Free</div><div class="stat-label">no in-app purchases</div></div>
+  </div>
+</section>
+
+<section class="terminal-section">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="t-dot t-red"></div>
+      <div class="t-dot t-yellow"></div>
+      <div class="t-dot t-green"></div>
+      <div class="terminal-title">OrionSeek — Instant Search</div>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-prompt">search › </span><span class="t-cmd">*.pdf</span></div>
+      <div class="t-dim">↳ 847 results in 0.04s</div>
+      <div class="t-match">  ~/Documents/invoices/amazon_2024.pdf</div>
+      <div class="t-match">  ~/Desktop/report_Q3.pdf</div>
+      <div class="t-dim">  ...</div>
+      <br>
+      <div><span class="t-prompt">search › </span><span class="t-cmd">invoices from amazon</span></div>
+      <div class="t-dim">↳ AI semantic search · on-device · 23 results</div>
+      <div class="t-match">  ~/Documents/invoices/amazon_2024.pdf  <span class="t-highlight">score 0.97</span></div>
+      <div class="t-match">  ~/Downloads/amzn_order_receipt.pdf     <span class="t-highlight">score 0.91</span></div>
+      <br>
+      <div><span class="t-prompt">search › </span><span class="t-cmd">screenshots with code</span></div>
+      <div class="t-dim">↳ Vision OCR · classified · 12 results</div>
+      <div class="t-match">  ~/Desktop/Screen Shot 2024-11-03.png  <span class="t-highlight">Code</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-label">Features</div>
+  <h2 class="section-title">Everything your files deserve</h2>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <div class="feature-title">Wildcard Search</div>
+      <div class="feature-desc">*.pdf, M*.docx, report_????.xlsx — find files by pattern instantly. Spotlight can't do this.</div>
+      <span class="feature-tag">Instant</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🧠</span>
+      <div class="feature-title">AI Semantic Search</div>
+      <div class="feature-desc">Type 'invoices from amazon' and let on-device AI understand the intent. Powered by Apple NLEmbedding — fully local.</div>
+      <span class="feature-tag">On-device AI</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">👁</span>
+      <div class="feature-title">Screenshot Intelligence</div>
+      <div class="feature-desc">Vision OCR reads text inside every screenshot and auto-classifies: Receipts, Code, Documents, UI, Memes, QR Codes.</div>
+      <span class="feature-tag">Vision OCR</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔍</span>
+      <div class="feature-title">Advanced Search</div>
+      <div class="feature-desc">Date range, size range, file type chips, folder scoping, AND/NOT keywords. Every filter you need in one place.</div>
+      <span class="feature-tag">Filters</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📊</span>
+      <div class="feature-title">Dashboard & AI Insights</div>
+      <div class="feature-desc">Indexed file count, reclaimable storage, largest files, and AI-generated observations — duplicates, oversized downloads, workflow patterns.</div>
+      <span class="feature-tag">Intelligence</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🗂</span>
+      <div class="feature-title">Similar Files & Duplicates</div>
+      <div class="feature-desc">Image-aware duplicate detection with thumbnail grids. Keep the best copy, bulk-trash the rest in one tap.</div>
+      <span class="feature-tag">Deduplication</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💾</span>
+      <div class="feature-title">Storage Analysis</div>
+      <div class="feature-desc">Interactive folder tree ranked by size, file-type donut chart, exportable reports in CSV, JSON, and HTML.</div>
+      <span class="feature-tag">Reports</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🗃</span>
+      <div class="feature-title">Workspace Memory</div>
+      <div class="feature-desc">Auto-detects Xcode, VS Code, Node, Rust, Go, and more — with 7-day activity sparklines and recently-touched files.</div>
+      <span class="feature-tag">Projects</span>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📅</span>
+      <div class="feature-title">Timeline</div>
+      <div class="feature-desc">60-day file activity heatmap derived from modified, created, and accessed dates. Know your busiest work days.</div>
+      <span class="feature-tag">History</span>
+    </div>
+  </div>
+</section>
+
+<section class="privacy-section" id="privacy">
+  <div class="privacy-inner">
+    <div class="privacy-grid">
+      <div>
+        <div class="section-label">Privacy</div>
+        <h2 class="section-title" style="font-family:var(--font-head);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;line-height:1.1;margin-bottom:0">Private by design.<br>Not by policy.</h2>
+        <div class="privacy-checks">
+          <div class="check-item"><span class="check-icon">✓</span><span class="check-text">No account required. No sign-in. No subscription.</span></div>
+          <div class="check-item"><span class="check-icon">✓</span><span class="check-text">No data uploaded. No analytics. No telemetry.</span></div>
+          <div class="check-item"><span class="check-icon">✓</span><span class="check-text">On-device AI only — NLEmbedding and Vision run locally.</span></div>
+          <div class="check-item"><span class="check-icon">✓</span><span class="check-text">Zero network code. No URLSession. No WebKit.</span></div>
+          <div class="check-item"><span class="check-icon">✓</span><span class="check-text">File index stored in your app container only. Sandboxed.</span></div>
+          <div class="check-item"><span class="check-icon">✓</span><span class="check-text">Apple App Privacy confirms: Data Not Collected.</span></div>
+        </div>
+      </div>
+      <div class="privacy-badges">
+        <div class="priv-badge"><span class="pb-icon">🔒</span><div class="pb-title">Zero Data Collection</div><div class="pb-sub">Apple confirms: Data Not Collected</div></div>
+        <div class="priv-badge"><span class="pb-icon">🧠</span><div class="pb-title">On-Device AI Only</div><div class="pb-sub">NLEmbedding + Vision, fully local</div></div>
+        <div class="priv-badge"><span class="pb-icon">📴</span><div class="pb-title">Works Offline</div><div class="pb-sub">All features, no internet needed</div></div>
+        <div class="priv-badge"><span class="pb-icon">✅</span><div class="pb-title">Sandboxed & Signed</div><div class="pb-sub">Full App Sandbox compliance</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Start finding files you forgot you had.</h2>
+  <p>Add a folder. Let it index. Start searching in seconds.</p>
+  <a href="https://apps.apple.com/app/orionseek/id6739645703" class="btn-primary">↓ Download Free on the Mac App Store</a>
+</section>
+
+<footer>
+  <div class="footer-brand">© 2025 Mrinal Singh Raja · OrionSeek</div>
+  <div class="footer-links">
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="mailto:mrinalsinghraja@gmail.com">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
