@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OrionSeek — Support</title>
+<title>MSRX Seek Support — MSRX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -116,7 +116,7 @@
 <body>
 
 <nav>
-  <a href="index.html" class="nav-brand"><span class="dot"></span> OrionSeek</a>
+  <a href="index.html" class="nav-brand"><span class="dot"></span> MSRX Seek</a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="support.html" class="active">Support</a></li>
@@ -128,13 +128,13 @@
 <div class="page-hero">
   <div class="label">Support Center</div>
   <h1>How can we help?</h1>
-  <p>Answers to the most common questions about OrionSeek — setup, search, AI features, and privacy.</p>
+  <p>Answers to the most common questions about MSRX Seek — setup, search, Ask, tools and privacy.</p>
 </div>
 
 <div class="nav-tabs">
   <a href="#getting-started" class="nav-tab active">Getting Started</a>
   <a href="#search" class="nav-tab">Search</a>
-  <a href="#ai" class="nav-tab">AI Features</a>
+  <a href="#ai" class="nav-tab">Ask &amp; Tools</a>
   <a href="#privacy-faq" class="nav-tab">Privacy & Data</a>
   <a href="#contact" class="nav-tab">Contact</a>
 </div>
@@ -145,121 +145,141 @@
     <div class="faq-section-title">📂 Getting Started</div>
 
     <div class="faq-item open">
-      <div class="faq-q" onclick="toggle(this)">How do I add a folder to index? <span class="arrow">▼</span></div>
-      <div class="faq-a">Click <strong>Add Folder</strong> on the Dashboard or in the Instant Search tab. A system Open panel appears — choose the folder you want OrionSeek to watch. Indexing begins immediately. You can add multiple folders and OrionSeek will monitor all of them.</div>
+      <div class="faq-q" onclick="toggle(this)">How do I choose which folders MSRX Seek searches? <span class="arrow">▼</span></div>
+      <div class="faq-a">Open <strong>Settings</strong> (⌘,) and click <strong>Add a folder…</strong>. Pick a folder in the standard open panel. Indexing starts at once and the folder is watched for changes. You can add as many as you like, and each one has a <strong>Remove</strong> button.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">Why is indexing slow on first run? <span class="arrow">▼</span></div>
-      <div class="faq-a">First-run indexing speed depends on the number of files in your folder. A folder with 50,000 files may take a few minutes — this includes reading file metadata, generating semantic embeddings, and running OCR on images. Progress is shown in the live indexing badge at the top. Subsequent runs are incremental and very fast.</div>
+      <div class="faq-q" onclick="toggle(this)">Why is the first index slow? <span class="arrow">▼</span></div>
+      <div class="faq-a">The first pass reads every file name in the folder, so a folder with 50,000 files takes about a minute. After that, the index updates live, and it catches up on anything added or removed while the app was closed each time you open it.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">Can I remove a folder from the index? <span class="arrow">▼</span></div>
-      <div class="faq-a">Yes. Right-click the folder in the folder list and choose <strong>Remove</strong>. This removes it from OrionSeek's index but does not delete any files from your Mac.</div>
+      <div class="faq-q" onclick="toggle(this)">Does removing a folder delete my files? <span class="arrow">▼</span></div>
+      <div class="faq-a">No. Removing a folder only deletes that folder's entries from Seek's index. Your files are not touched.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">Does OrionSeek require an account or subscription? <span class="arrow">▼</span></div>
-      <div class="faq-a">No. OrionSeek is completely free with no account, login, or subscription of any kind. All features are available from the moment you open the app.</div>
+      <div class="faq-q" onclick="toggle(this)">Does MSRX Seek need an account or subscription? <span class="arrow">▼</span></div>
+      <div class="faq-a">No. It is free, with no account, no ads and no subscription.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">What macOS version is required? <span class="arrow">▼</span></div>
-      <div class="faq-a">OrionSeek requires macOS 13 Ventura or later. On-device AI features (semantic search and OCR) work best on Apple Silicon Macs but are supported on Intel Macs too via Apple's NaturalLanguage and Vision frameworks.</div>
+      <div class="faq-q" onclick="toggle(this)">Which Mac do I need? <span class="arrow">▼</span></div>
+      <div class="faq-a">macOS 26.4 or later. Search, Duplicates, Storage and Timeline work on any supported Mac. The Ask panel, Plain English and file understanding need on-device AI to be turned on in System Settings.</div>
     </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">Where did OrionSeek go? <span class="arrow">▼</span></div>
+      <div class="faq-a">MSRX Seek is the new name and design of OrionSeek. It is the same app and the same App Store listing, so your existing install updates in place.</div>
+    </div>
+
   </div>
 
   <div class="faq-section" id="search">
     <div class="faq-section-title">🔍 Search</div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">How do wildcards work? <span class="arrow">▼</span></div>
-      <div class="faq-a">
-        Use <code>*</code> for any number of characters and <code>?</code> for exactly one character. Examples:
-        <ul>
-          <li><code>*.pdf</code> — all PDF files</li>
-          <li><code>report_????.xlsx</code> — report_2024.xlsx, report_2023.xlsx, etc.</li>
-          <li><code>M*.docx</code> — all Word documents starting with M</li>
-          <li><code>*_Off.pdf</code> — any PDF ending in _Off</li>
-        </ul>
-        Results appear in real time as you type.
-      </div>
+      <div class="faq-q" onclick="toggle(this)">What can I type in the search box? <span class="arrow">▼</span></div>
+      <div class="faq-a">Words match file names as you type. Wildcards work too: <code>*.pdf</code>, <code>report_????.xlsx</code>. Add filters in the same line:<br><code>ext:pdf</code> extension &nbsp;·&nbsp; <code>type:picture</code> kind &nbsp;·&nbsp; <code>size:&gt;100mb</code> size &nbsp;·&nbsp; <code>dm:last7days</code> date modified &nbsp;·&nbsp; <code>path:"Taxes/"</code> folder &nbsp;·&nbsp; <code>content:invoice</code> text inside files &nbsp;·&nbsp; <code>about:budget</code> by meaning &nbsp;·&nbsp; <code>tag:receipt</code> tags. Press the <strong>?</strong> button next to the search box for the full list.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">What is AI Semantic Search? <span class="arrow">▼</span></div>
-      <div class="faq-a">AI Search uses Apple's NLEmbedding framework to understand the <em>intent</em> of your query — not just exact words. Type <code>invoices from amazon</code> and it finds files semantically related to that concept, even if the word 'amazon' isn't in the filename. All processing runs entirely on your Mac. Nothing is sent to any server.</div>
+      <div class="faq-q" onclick="toggle(this)">What do the Aa, ab|, ~/ and .* buttons do? <span class="arrow">▼</span></div>
+      <div class="faq-a">They set match case, whole word, match path and regular expression. The chips under the search box show how Seek read your query.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">Can I search inside PDFs and images? <span class="arrow">▼</span></div>
-      <div class="faq-a">Yes. OrionSeek uses Apple Vision to extract text from scanned PDFs and screenshots (OCR). In Advanced Search, enable <strong>Content search</strong> to search by the text found inside your files. This is also how Screenshot Intelligence works — it reads and classifies text inside every screenshot.</div>
+      <div class="faq-q" onclick="toggle(this)">What is the Plain English button? <span class="arrow">▼</span></div>
+      <div class="faq-a">Type a sentence such as “photos from last week bigger than 2 MB” and press <strong>Plain English</strong>. The on-device model rewrites it as a normal query in the search box so you can read and edit it.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">How does Advanced Search work? <span class="arrow">▼</span></div>
-      <div class="faq-a">Advanced Search lets you combine multiple filters: filename wildcards, exact phrase, AND/NOT keywords, content-only (OCR), file type chips, date range, size range, and folder scoping. All filters work together and results update in real time.</div>
+      <div class="faq-q" onclick="toggle(this)">How do saved searches work? <span class="arrow">▼</span></div>
+      <div class="faq-a">Press <strong>Save search</strong> (⌘D) next to the results count, name it, and it appears under <strong>Saved</strong> in the sidebar. Right-click it to remove it.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">What are Smart Collections? <span class="arrow">▼</span></div>
-      <div class="faq-a">Smart Collections are automatically curated file groups that update in real time: Recent Documents, All Images, Large Files, Code Projects, PDFs, and more. You can pin your favourite collections for quick access from the sidebar.</div>
+      <div class="faq-q" onclick="toggle(this)">Can I export my results? <span class="arrow">▼</span></div>
+      <div class="faq-a">Yes. Use <strong>Search → Export Results…</strong> to save the current results as a CSV or a plain list of paths.</div>
     </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">Why do content:, about: and tag: show nothing yet? <span class="arrow">▼</span></div>
+      <div class="faq-a">They use what Seek has read inside your files. That runs in the background and pauses while your Mac is in Low Power Mode or running hot. Settings shows its progress.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">Why did a file I deleted disappear from results? <span class="arrow">▼</span></div>
+      <div class="faq-a">Seek checks the index against the disk each time it opens and as files change, so deleted files drop out. If something looks stale, use <strong>Rescan all</strong> in Settings.</div>
+    </div>
+
   </div>
 
   <div class="faq-section" id="ai">
-    <div class="faq-section-title">🧠 AI Features</div>
+    <div class="faq-section-title">🧠 Ask, AI and Tools</div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">What does Screenshot Intelligence do? <span class="arrow">▼</span></div>
-      <div class="faq-a">Screenshot Intelligence identifies all screenshots in your indexed folders, runs on-device Vision OCR to read their text content, and automatically classifies them into categories: Receipts, Code, Documents, UI/Design, Memes, and QR Codes. You can then search inside screenshots by their text.</div>
+      <div class="faq-q" onclick="toggle(this)">What does the Ask panel do? <span class="arrow">▼</span></div>
+      <div class="faq-a">Open the <strong>Ask</strong> tab on the right and ask about your files, such as “find my most recent PDFs” or “which files take the most space?”. Answers come from your own index and list the files they used, which you can click.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">What are AI Insights? <span class="arrow">▼</span></div>
-      <div class="faq-a">AI Insights are automatically generated observations about your file system — duplicate files, oversized downloads, unused files, workflow patterns. Each insight is severity-rated (Info / Suggestion / Warning / Critical) and tappable to see recommendations.</div>
+      <div class="faq-q" onclick="toggle(this)">Is any of this sent to the cloud? <span class="arrow">▼</span></div>
+      <div class="faq-a">No. Ask, Plain English and file summaries use the language model built into macOS and run on your Mac. MSRX Seek does not use any cloud or third-party model and has no network permission.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">What is Workspace Memory? <span class="arrow">▼</span></div>
-      <div class="faq-a">Workspace Memory automatically detects developer project folders — Xcode, VS Code, Node.js, Rust, Go, and more — based on their structure. Each detected project shows a 7-day activity sparkline and recently-touched files.</div>
+      <div class="faq-q" onclick="toggle(this)">The Ask panel says AI is unavailable. <span class="arrow">▼</span></div>
+      <div class="faq-a">Turn on on-device AI in System Settings and wait for its model to finish downloading. Everything except Ask, Plain English and file understanding keeps working without it.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">Does AI data leave my device? <span class="arrow">▼</span></div>
-      <div class="faq-a">No. All AI processing uses Apple's on-device frameworks (NaturalLanguage for semantic embeddings, Vision for OCR). Your file data never leaves your Mac. OrionSeek contains no networking code whatsoever.</div>
+      <div class="faq-q" onclick="toggle(this)">What does Duplicates do? <span class="arrow">▼</span></div>
+      <div class="faq-a">It groups files that have the same size, then compares their contents, so only exact copies are listed. Use <strong>Mark copies</strong> to keep the newest, oldest or shortest path in every group. Nothing moves until you press <strong>Move to Trash…</strong> and confirm, and one copy in each group is always kept.</div>
     </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">What are Storage and Timeline? <span class="arrow">▼</span></div>
+      <div class="faq-a">Storage shows what is taking up space, folder by folder, with a breakdown by kind. Timeline shows how many files changed or arrived on each of the last 30 days, and lists the files for any day you pick.</div>
+    </div>
+
   </div>
 
   <div class="faq-section" id="privacy-faq">
-    <div class="faq-section-title">🔒 Privacy & Data</div>
+    <div class="faq-section-title">🔒 Privacy &amp; Data</div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">Does OrionSeek send any data to the cloud? <span class="arrow">▼</span></div>
-      <div class="faq-a">No. OrionSeek has zero network code — no URLSession, no WebKit, no Network framework. There are no servers, no analytics, and no telemetry. The app's entitlements contain no network permission whatsoever. You can disable Wi-Fi entirely and every feature works identically.</div>
+      <div class="faq-q" onclick="toggle(this)">Does MSRX Seek send any data to the cloud? <span class="arrow">▼</span></div>
+      <div class="faq-a">No. The app is built without network access: no analytics, no telemetry, no servers. It works the same with Wi-Fi off.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">Where is my file index stored? <span class="arrow">▼</span></div>
-      <div class="faq-a">In <code>~/Library/Application Support/OrionSeek/</code> — a SQLite database accessible only to the app, protected by macOS sandboxing. It never leaves your device.</div>
+      <div class="faq-q" onclick="toggle(this)">Where is my index stored? <span class="arrow">▼</span></div>
+      <div class="faq-a">In the app's sandboxed container on your Mac, in <code>~/Library/Containers/com.mrinalsinghraja.OrionSeek/</code>. It never leaves your device.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">How do I delete my index and start fresh? <span class="arrow">▼</span></div>
-      <div class="faq-a">Quit OrionSeek, then delete the folder at <code>~/Library/Application Support/OrionSeek/</code>. The app will rebuild the index from scratch on next launch.</div>
+      <div class="faq-q" onclick="toggle(this)">How do I start over? <span class="arrow">▼</span></div>
+      <div class="faq-a">Quit the app and remove its container folder shown above, or remove folders one by one in Settings. Seek rebuilds the index the next time you add a folder.</div>
     </div>
 
     <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">How does OrionSeek access my files? <span class="arrow">▼</span></div>
-      <div class="faq-a">Only via folders you explicitly choose using the system Open dialog (NSOpenPanel). This is a standard macOS security-scoped bookmark flow. OrionSeek cannot access any folder you haven't chosen. The app's only file-related entitlements are: App Sandbox, User Selected File (Read/Write), and Bookmarks App-Scope.</div>
+      <div class="faq-q" onclick="toggle(this)">How does MSRX Seek access my files? <span class="arrow">▼</span></div>
+      <div class="faq-a">Only through folders you choose in the open panel, using macOS sandbox bookmarks. It cannot read any other folder.</div>
     </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">What is the optional system search setting? <span class="arrow">▼</span></div>
+      <div class="faq-a">In Settings you can let Seek give short file descriptions to macOS's on-device search index, so files can appear in system search and Shortcuts. It is off by default and stays on your Mac. Turn it off to remove them.</div>
+    </div>
+
   </div>
 
   <div class="faq-section" id="contact">
     <div class="contact-card">
       <h3>Still need help?</h3>
-      <p>Send an email and we'll get back to you within 48 hours on business days.<br>Please include your macOS version and OrionSeek version (found in OrionSeek → About).</p>
+      <p>Send an email and we'll get back to you within 48 hours on business days.<br>Please include your macOS version and MSRX Seek version (found in MSRX Seek → About).</p>
       <a href="mailto:mrinalsinghraja@gmail.com" class="email-btn">✉ Email Support</a>
       <div class="contact-note">mrinalsinghraja@gmail.com</div>
     </div>
@@ -268,7 +288,7 @@
 </div>
 
 <footer>
-  <div class="footer-brand">© 2025 Mrinal Singh Raja · OrionSeek · <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a></div>
+  <div class="footer-brand">© 2026 Mrinal Singh Raja · MSRX Seek · <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a></div>
   <div class="footer-links">
     <a href="index.html">Home</a>
     <a href="privacy.html">Privacy</a>
